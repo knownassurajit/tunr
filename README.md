@@ -59,4 +59,4 @@ Play Developer API: create a Google Cloud service account, enable the Android Pu
 
 ## Privacy
 
-Public policy: https://knownassurajit.github.io/tunr/
+Public policy: https://knownassurajit.github.io/tunr/legal/privacy/
