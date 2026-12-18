@@ -43,7 +43,7 @@ docker compose run --rm release
 | `CI` | pull requests and `main` | unit tests, lint, debug APK |
 | `Release` | `v*.*.*` tags or manual | signed AAB, GitHub Release, Play upload |
 | `Play store listing` | manual | Fastlane metadata/graphics sync |
-| `GitHub Pages` | `docs/` on `main` | privacy policy at GitHub Pages |
+| `GitHub Pages` | `docs/` on `main` or `master` | privacy policy at GitHub Pages |
 
 Required repository secrets for release (Settings → Secrets and variables → Actions):
 
