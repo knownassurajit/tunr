@@ -40,20 +40,18 @@ docker compose run --rm release
 
 | Workflow | Trigger | Purpose |
 | --- | --- | --- |
-| `CI` | pull requests and `main` | unit tests, lint, debug APK |
-| `Release` | `v*.*.*` tags or manual | signed AAB, GitHub Release, Play upload |
-| `Play store listing` | manual | Fastlane metadata/graphics sync |
-| `GitHub Pages` | `docs/` on `main` or `master` | privacy policy at GitHub Pages |
+| `CI/CD Pipeline` | pushes to `master`/`develop`, pull requests to either branch, or manual | tests and lint; debug APK pre-release on `develop`; signed APK/AAB and GitHub Release on `master`, with optional Play upload |
+| `Play store listing` | manual | Fastlane listing sync in the `internal` environment |
+| `GitHub Pages` | changes under `docs/`, `PRIVACY_POLICY.md`, or this workflow on `main`/`master`, or manual | publishes `docs/`, including the privacy policy |
 
-Required repository secrets for release (Settings → Secrets and variables → Actions):
+Required repository secrets for a signed release (Settings → Secrets and variables → Actions):
 
 - `TUNR_KEYSTORE_BASE64`
 - `TUNR_KEYSTORE_PASSWORD`
 - `TUNR_KEY_ALIAS`
 - `TUNR_KEY_PASSWORD`
-- `PLAY_SERVICE_ACCOUNT_JSON`
 
-Create GitHub Environments named `internal`, `alpha`, `beta`, and `production` so the release workflow can target Play tracks.
+Play publishing is optional. The release workflow uploads to the Play internal track when `PLAY_CONSOLE_JSON` or `PLAY_SERVICE_ACCOUNT_JSON` is configured. The separate listing workflow uses `PLAY_SERVICE_ACCOUNT_JSON` and the GitHub `internal` environment; other Play tracks and environments are not configured by these workflows.
 
 Play Developer API: create a Google Cloud service account, enable the Android Publisher API, and invite the account as a Play Console user with Release to production / Release to testing.
 
